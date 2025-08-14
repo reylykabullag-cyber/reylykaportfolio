@@ -1,0 +1,395 @@
+FULL ADMIN - WINBOX
+
+Login: Bernard
+Password: 1234<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — IT Portfolio</title>
+  <meta name="description" content="Professional IT portfolio showcasing projects, skills, and experience." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    /* ===== CSS RESET (trimmed) ===== */
+    *,*::before,*::after{box-sizing:border-box}
+    body,h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0}
+    ul[role='list'],ol[role='list']{list-style:none;margin:0;padding:0}
+    html:focus-within{scroll-behavior:smooth}
+    body{min-height:100vh;text-rendering:optimizeLegibility;line-height:1.6}
+    img,picture,svg,video,canvas{display:block;max-width:100%}
+    input,button,textarea,select{font:inherit}
+
+    /* ===== THEME ===== */
+    :root{
+      --bg: #0f172a;            /* slate-900 */
+      --panel: #0b1224;          /* slightly darker */
+      --panel-2: #101935;        /* card bg */
+      --text: #e5e7eb;          /* gray-200 */
+      --muted: #94a3b8;         /* slate-400 */
+      --brand: #38bdf8;         /* sky-400 */
+      --brand-2:#22d3ee;        /* cyan-400 */
+      --accent: #a78bfa;        /* violet-400 */
+      --ok: #4ade80;            /* green-400 */
+      --warn: #fbbf24;          /* amber-400 */
+      --danger: #fb7185;        /* rose-400 */
+      --ring: #3b82f6;          /* blue-500 */
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(2,6,23,.35);
+      --border: 1px solid rgba(148,163,184,.18);
+    }
+
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f8fafc;          /* slate-50 */
+        --panel: #ffffff;
+        --panel-2: #ffffff;
+        --text: #0f172a;        /* slate-900 */
+        --muted: #475569;       /* slate-600 */
+        --brand: #0ea5e9;       /* sky-500 */
+        --brand-2:#0891b2;      /* cyan-600 */
+        --accent: #7c3aed;      /* violet-600 */
+        --ring: #2563eb;        /* blue-600 */
+        --shadow: 0 10px 30px rgba(2,6,23,.08);
+        --border: 1px solid rgba(2,6,23,.08);
+      }
+    }
+
+    body{
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(56,189,248,.08), transparent),
+                  radial-gradient(1000px 500px at 120% 10%, rgba(167,139,250,.10), transparent),
+                  var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    a{color: var(--brand); text-decoration: none}
+    a:hover{color: var(--brand-2);}
+
+    .container{width:min(1100px, 92%); margin-inline:auto}
+
+    /* ===== HEADER ===== */
+    header{
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.2) blur(8px);
+      background: linear-gradient(to bottom, rgba(16,24,40,.65), rgba(16,24,40,.25));
+      border-bottom: var(--border);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding: 12px 0}
+    .brand{display:flex; align-items:center; gap:.75rem}
+    .brand .logo{width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--brand),var(--accent)); box-shadow: var(--shadow)}
+    .brand strong{font-size:1.05rem; letter-spacing:.5px}
+    nav ul{display:flex; gap:1.2rem}
+    nav a{padding:.35rem .6rem; border-radius:999px; border: var(--border)}
+    nav a:hover{background:linear-gradient(135deg, rgba(56,189,248,.12), rgba(167,139,250,.12));}
+
+    /* ===== HERO ===== */
+    .hero{display:grid; grid-template-columns: 1.2fr .8fr; gap:2rem; padding: 64px 0 40px}
+    .pill{display:inline-flex; align-items:center; gap:.5rem; border: var(--border); padding:.3rem .6rem; border-radius:999px; color:var(--muted); font-size:.85rem}
+    .title{font-size: clamp(1.8rem, 3vw + 1rem, 3rem); line-height:1.15; margin-top: 10px}
+    .subtitle{color:var(--muted); max-width: 60ch; margin-top:12px}
+    .cta{display:flex; gap:.75rem; margin-top: 18px}
+    .btn{display:inline-flex; align-items:center; gap:.5rem; background:linear-gradient(135deg,var(--brand),var(--accent)); color:white; padding:.75rem 1rem; border-radius:12px; border:0; box-shadow: var(--shadow)}
+    .btn.secondary{background:transparent; color:var(--text); border: var(--border)}
+    .btn:focus{outline:2px solid var(--ring); outline-offset:3px}
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(56,189,248,.14), rgba(124,58,237,.10));
+      border: var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow)
+    }
+    .hero-card .stat{display:flex; align-items:center; justify-content:space-between; padding: 12px 14px; border-radius: 12px; background: var(--panel-2); border: var(--border); margin-bottom:10px}
+    .hero-card small{color:var(--muted)}
+
+    /* ===== SECTIONS ===== */
+    section{padding: 56px 0}
+    .section-title{font-size: 1.6rem; margin-bottom: 10px}
+    .section-sub{color:var(--muted); margin-bottom: 24px}
+
+    /* ===== ABOUT ===== */
+    .about{display:grid; grid-template-columns: 220px 1fr; gap: 1.5rem}
+    .avatar{width: 220px; height:220px; border-radius:50%; border: var(--border); background: var(--panel); display:grid; place-items:center; overflow:hidden}
+    .avatar svg{width: 70%; opacity:.9}
+
+    /* ===== SKILLS ===== */
+    .skills{display:grid; grid-template-columns: repeat(3,1fr); gap:1rem}
+    .chip{display:inline-flex; align-items:center; gap:.5rem; padding:.4rem .65rem; border-radius: 999px; border: var(--border); background: linear-gradient(180deg, rgba(148,163,184,.12), transparent)}
+    .bar{height:10px; background:linear-gradient(90deg, var(--brand), var(--accent)); border-radius:999px}
+    .bar-wrap{height:10px; background: rgba(148,163,184,.18); border-radius:999px; overflow:hidden; border: var(--border)}
+    .skill-card{background: var(--panel-2); border: var(--border); border-radius: var(--radius); padding:16px}
+
+    /* ===== PROJECTS ===== */
+    .grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:1rem}
+    .card{grid-column: span 6; background: var(--panel-2); border: var(--border); border-radius: var(--radius); padding:16px; display:flex; flex-direction:column; gap:10px}
+    .card header{position:static; background:none; border:none}
+    .card h3{font-size:1.1rem}
+    .tags{display:flex; flex-wrap:wrap; gap:.5rem}
+    .tag{font-size:.8rem; padding:.2rem .5rem; border-radius:999px; border: var(--border); color:var(--muted)}
+    .card footer{margin-top:auto; display:flex; gap:.6rem}
+
+    /* ===== TIMELINE ===== */
+    .timeline{position:relative; padding-left:20px}
+    .timeline::before{content:""; position:absolute; left:6px; top:0; bottom:0; width:2px; background:linear-gradient(var(--brand), var(--accent))}
+    .tl-item{position:relative; margin: 0 0 20px 0; padding-left:16px}
+    .tl-item::before{content:""; position:absolute; left:-2px; top:3px; width:14px; height:14px; border-radius:50%; background: var(--panel-2); border: 2px solid var(--brand)}
+
+    /* ===== CONTACT ===== */
+    form{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    form .full{grid-column:1/-1}
+    label{display:block; font-weight:600; font-size:.9rem}
+    input,textarea{width:100%; margin-top:6px; padding:.7rem .8rem; border-radius:12px; background:var(--panel-2); border: var(--border); color: var(--text)}
+    textarea{min-height:130px; resize:vertical}
+    input:focus, textarea:focus{outline:2px solid var(--ring); outline-offset:2px}
+
+    /* ===== FOOTER ===== */
+    footer{padding:32px 0; color:var(--muted); border-top: var(--border)}
+    .social{display:flex; gap:.75rem}
+    .social a{display:inline-flex; gap:.4rem; align-items:center; padding:.45rem .7rem; border-radius:999px; border: var(--border)}
+
+    /* ===== MISC ===== */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .note{font-size:.9rem; color: var(--muted)}
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr;}
+      .about{grid-template-columns: 1fr;}
+      .skills{grid-template-columns: 1fr 1fr}
+      .card{grid-column: span 12}
+      form{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="container nav" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <strong>Your Name</strong>
+      </div>
+      <nav>
+        <ul role="list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="intro">
+      <div>
+        <span class="pill" title="Open to work">🟢 Open to opportunities</span>
+        <h1 id="intro" class="title">Hi, I'm <span style="background:linear-gradient(90deg,var(--brand),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent">Your Name</span> — IT Specialist</h1>
+        <p class="subtitle">I design, build, and maintain reliable systems. My focus areas include cloud infrastructure, web development, and automation at scale.</p>
+        <div class="cta">
+          <a class="btn" href="#projects" aria-label="View my projects">View Projects</a>
+          <a class="btn secondary" href="mailto:your@email.com" aria-label="Email me">Email Me</a>
+        </div>
+        <p class="note" style="margin-top:10px">Based in City, Country • Working remotely & on-site</p>
+      </div>
+
+      <aside class="hero-card" aria-label="Quick stats">
+        <div class="stat"><small>Years of Experience</small><strong>5+</strong></div>
+        <div class="stat"><small>Certifications</small><strong>AZ-104 • CCNA</strong></div>
+        <div class="stat"><small>Core Stack</small><strong>Python • Node • AWS</strong></div>
+      </aside>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">About</h2>
+      <p class="section-sub">A little background and what I bring to a team.</p>
+
+      <div class="about">
+        <div class="avatar" aria-hidden="true">
+          <!-- Accessible inline avatar placeholder -->
+          <svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avatar placeholder">
+            <rect width="256" height="256" rx="128" fill="url(#g)"/>
+            <circle cx="128" cy="96" r="44" fill="white" fill-opacity=".9"/>
+            <path d="M48 224c12-44 64-56 80-56s68 12 80 56" fill="white" fill-opacity=".9"/>
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="256" y2="256">
+                <stop stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <p>I'm an IT professional with hands-on experience across <strong>systems administration</strong>, <strong>cloud engineering</strong>, and <strong>full‑stack web development</strong>. I enjoy designing robust architectures, automating repetitive work, and delivering clear documentation for maintainable systems.</p>
+          <p style="margin-top:10px">I’ve supported teams from startups to enterprise, helping them ship features faster and operate with confidence by adopting CI/CD, IaC, and sensible monitoring.</p>
+          <div style="margin-top:14px; display:flex; gap:.6rem; flex-wrap:wrap">
+            <span class="chip">✅ Available for freelance</span>
+            <a class="chip" href="#contact">📬 Let’s collaborate</a>
+            <a class="chip" href="assets/YourName_Resume.pdf" download>⬇️ Download Résumé</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 class="section-title" id="skills-title">Skills</h2>
+      <p class="section-sub">The tools and technologies I use regularly.</p>
+
+      <div class="skills" role="list">
+        <div class="skill-card" role="listitem">
+          <h3>Languages</h3>
+          <p class="note">Python, JavaScript/TypeScript, Bash, SQL</p>
+          <div class="bar-wrap" aria-hidden="true"><div class="bar" style="width:85%"></div></div>
+        </div>
+        <div class="skill-card" role="listitem">
+          <h3>Cloud & Infra</h3>
+          <p class="note">AWS, Azure, Docker, Kubernetes, Terraform</p>
+          <div class="bar-wrap" aria-hidden="true"><div class="bar" style="width:80%"></div></div>
+        </div>
+        <div class="skill-card" role="listitem">
+          <h3>Web</h3>
+          <p class="note">Node.js, Express, React, REST/GraphQL</p>
+          <div class="bar-wrap" aria-hidden="true"><div class="bar" style="width:78%"></div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px; display:flex; gap:.5rem; flex-wrap:wrap">
+        <span class="tag">Git</span><span class="tag">CI/CD</span><span class="tag">Linux</span><span class="tag">Nginx</span><span class="tag">Prometheus</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Featured Projects</h2>
+      <p class="section-sub">A selection of things I’ve built and shipped.</p>
+
+      <div class="grid">
+        <!-- Project A -->
+        <article class="card" aria-labelledby="p1-title">
+          <h3 id="p1-title">Infra-as-Code Starter</h3>
+          <p class="note">Terraform modules and GitHub Actions to provision an auto‑scaling web stack on AWS (ALB, EC2, RDS) with blue/green deploys.</p>
+          <div class="tags"><span class="tag">Terraform</span><span class="tag">AWS</span><span class="tag">CI/CD</span></div>
+          <footer>
+            <a class="btn secondary" href="#" aria-label="View live demo">Live</a>
+            <a class="btn" href="#" aria-label="View source code on GitHub">Code</a>
+          </footer>
+        </article>
+
+        <!-- Project B -->
+        <article class="card" aria-labelledby="p2-title">
+          <h3 id="p2-title">Service Uptime Dashboard</h3>
+          <p class="note">A lightweight monitoring UI aggregating Prometheus metrics and alerts, with SLO tracking and incident timelines.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">Node</span><span class="tag">Prometheus</span></div>
+          <footer>
+            <a class="btn secondary" href="#">Live</a>
+            <a class="btn" href="#">Code</a>
+          </footer>
+        </article>
+
+        <!-- Project C -->
+        <article class="card" aria-labelledby="p3-title">
+          <h3 id="p3-title">Helpdesk Automation</h3>
+          <p class="note">Automated onboarding/offboarding workflows that handle accounts, groups, and device setup via API and PowerShell.</p>
+          <div class="tags"><span class="tag">PowerShell</span><span class="tag">Azure AD</span><span class="tag">Automation</span></div>
+          <footer>
+            <a class="btn secondary" href="#">Docs</a>
+            <a class="btn" href="#">Code</a>
+          </footer>
+        </article>
+
+        <!-- Project D -->
+        <article class="card" aria-labelledby="p4-title">
+          <h3 id="p4-title">Secure File Transfer API</h3>
+          <p class="note">A REST API with token-based access, server-side encryption, and audit trails deployed to a zero‑trust private network.</p>
+          <div class="tags"><span class="tag">Node</span><span class="tag">Postgres</span><span class="tag">Docker</span></div>
+          <footer>
+            <a class="btn secondary" href="#">Live</a>
+            <a class="btn" href="#">Code</a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section id="experience" aria-labelledby="exp-title">
+      <h2 class="section-title" id="exp-title">Experience</h2>
+      <p class="section-sub">Roles where I delivered impact.</p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <h3>IT Systems Engineer • Company Name</h3>
+          <p class="note">Jan 2023 – Present · City, Country</p>
+          <ul>
+            <li>Migrated on‑prem services to AWS, cutting hosting costs by 28% while improving reliability.</li>
+            <li>Built CI/CD pipelines and IaC, reducing release time from hours to minutes.</li>
+            <li>Implemented centralized logging and alerting with actionable runbooks.</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <h3>Technical Support Specialist • Company Name</h3>
+          <p class="note">Aug 2020 – Dec 2022 · City, Country</p>
+          <ul>
+            <li>Maintained Windows/Linux endpoints, imaging, patching, and asset tracking.</li>
+            <li>Authored knowledge base articles and standardized troubleshooting flows.</li>
+            <li>Automated repetitive tasks using PowerShell and Python scripts.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Certifications ===== -->
+    <section aria-labelledby="certs-title">
+      <h2 class="section-title" id="certs-title">Certifications</h2>
+      <p class="section-sub">Proof of knowledge and commitment to learning.</p>
+      <ul>
+        <li><strong>Microsoft Azure Administrator (AZ‑104)</strong> — 2024</li>
+        <li><strong>Cisco Certified Network Associate (CCNA)</strong> — 2023</li>
+        <li><strong>CompTIA Security+</strong> — 2022</li>
+      </ul>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Contact</h2>
+      <p class="section-sub">Have a role or project in mind? Let’s talk.</p>
+
+      <form action="https://formsubmit.co/your@email.com" method="POST">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_subject" value="Portfolio contact">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="full">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="How can I help?" required></textarea>
+        </div>
+        <div class="full" style="display:flex; gap:.6rem; align-items:center">
+          <button class="btn" type="submit">Send Message</button>
+          <span class="note">Or email me at <a href="mailto:your@email.com">your@email.com</a></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap">
+      <p>© <span id="y"></span> Your Name. All rights reserved.</p>
+      <div class="social">
+        <a href="#" aria-label="GitHub profile">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A12 12 0 0 0 0 12.7c0 5.4 3.4 10 8.2 11.6.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.6-1.5-2-1.5-2-1.3-.9.1-.9.1-.9 1.4.1 2.1 1.5 2.1 1.5 1.2 2.1 3.1 1.5 3.9 1.1.1-.9.5-1.5.9-1.8-2.6-.3-5.4-1.3-5.4-6 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.3 1.2 1-.3 2-.5 3.1-.5s2.1.2 3.1.5c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 3 .1 3.3.8.9 1.2 2 1.2 3.3 0 4.7-2.8 5.7-5.4 6 .5.4 1 .1 1.6 1.6v2.4c0 .3.2.7.8.6A12.1 12.1 0 0 0 24 12.7 12 12 0 0 0 12 .5z"/></svg>
+          <span class="sr-only">GitHub</span>
+        </a>
+        <a href="#" aria-label="LinkedIn profile">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v16H0V8zm7.5 0H12v2.2h.1c.6-1.1 2-2.2 4.1-2.2 4.4 0 5.2 2.9 5.2 6.6V24h-5v-7.6c0-1.8 0-4.2-2.6-4.2-2.6 0-3 2-3 4v7.8H7.5V8z"/></svg>
+          <span class="sr-only">LinkedIn</span>
+        </a>
+        <a href="#" aria-label="Email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 13 0 6v12a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V6L12 13zm10-9H2a2 2 0 0 0-2 2l12 7 12-7a2 2 0 0 0-2-2z"/></svg>
+          <span class="sr-only">Em
